@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación 🎉</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    #playButton {
+      position: absolute;
+      bottom: 30px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <img src="invitacion.jpg">
+
+  <button id="playButton">🎧 Activar música</button>
+
+  <audio id="music" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const audio = document.getElementById("music");
+    const button = document.getElementById("playButton");
+
+    window.addEventListener("load", () => {
+      audio.play().catch(() => {});
+    });
+
+    button.onclick = () => {
+      audio.play();
+      button.style.display = "none";
+    };
+
+    document.body.onclick = () => {
+      audio.play();
+      button.style.display = "none";
+    };
+  </script>
+
+</body>
+</html>
